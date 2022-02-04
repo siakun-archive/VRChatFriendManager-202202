@@ -22,6 +22,7 @@
         </Grid.ColumnDefinitions>
         <Grid>
             <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
                 <RowDefinition Height="60"/>
                 <RowDefinition Height="200"/>
                 <RowDefinition Height="100"/>
@@ -30,29 +31,52 @@
 
             <Grid Grid.Row="0">
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Button Command="{Binding FindWindow_Button}" Content="Find Window"
+                        Margin="5"
+                        Padding="10 0"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        />
+                <TextBox Grid.Column="1"
+                         Margin="5"
+                         Text="{Binding TargetWindowName_TextBox}"
+                         />
+
+
+
+            </Grid>
+            
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
 
                 <TextBox Grid.Column="0"
-                     Text="{Binding XAxis}"
-                     Margin="5"
-                     FontSize="30"/>
+                         Text="{Binding XAxis}"
+                         Margin="5"
+                         FontSize="30"
+                         VerticalContentAlignment="Center"/>
                 <TextBox Grid.Column="1"
-                     Text="{Binding YAxis}"
-                     Margin="5"
-                     FontSize="30"/>
+                         Text="{Binding YAxis}"
+                         Margin="5"
+                         FontSize="30"
+                         VerticalContentAlignment="Center"/>
 
             </Grid>
 
-            <Button Grid.Row="1"
-                Content="Change"
-                Margin="10"
-                FontSize="50"
-                Command="{Binding Change_Button}">
+            <Button Grid.Row="2"
+                    Content="Change"
+                    Margin="10"
+                    FontSize="50"
+                    Command="{Binding Change_Button}">
             </Button>
 
-            <Grid Grid.Row="2">
+            <Grid Grid.Row="3">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
@@ -71,14 +95,14 @@
                 </Grid>
                 
                 <Button Grid.Column="1"
-                    Content="Timer"
-                    Margin="10"
-                    FontSize="50"
-                    Command="{Binding Timer_Button}" />
+                        Content="Timer"
+                        Margin="10"
+                        FontSize="50"
+                        Command="{Binding Timer_Button}" />
             </Grid>
 
             <CheckBox IsChecked="{Binding IsExcludeSize}"
-                      Grid.Column="0" Grid.Row="3"
+                      Grid.Column="0" Grid.Row="4"
                       Content="Exclude Title Bar Size"
                       />
             <Button Command="{Binding Debug_Button}" 
@@ -105,10 +129,12 @@
                 <TextBox Text="{Binding AddRes_Width}"
                          Grid.Column="0" Grid.Row="0" Margin="5 0 1 0" 
                          Height="25" 
-                         />
+                         VerticalContentAlignment="Center"/>
+                <!-- 텍스트 포커스시, TextBox전체선택 -->
                 <TextBox Text="{Binding AddRes_Height}"
                          Grid.Column="2" Grid.Row="0" Margin="1 0 5 0" 
                          Height="25"
+                         VerticalContentAlignment="Center"
                          behavior:TextBoxFocusSelectAll.SelectTextOnFocus="True"/>
                 <TextBlock Grid.Column="1" 
                            HorizontalAlignment="Center" VerticalAlignment="Center" 
